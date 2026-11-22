@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "srfp-2027-qna-dr-oshin-puri",
+    "title": "SRFP 2027 Application Q&A with Dr. Oshin Puri",
+    "date": "2026-11-15",
+    "time": "5:45 PM IST",
+    "start": "17:45",
+    "durationMin": 120,
+    "platform": "Zoom",
+    "partner": "In collaboration with SMAK (Society for Medical Academia and Knowledge)",
+    "description": "An open Q&A on the IAS-INSA-NASI Summer Research Fellowship 2027 application, with Dr. Oshin Puri, a former ICMR STS scholar and SRFP fellow. We walked through the live application form section by section.",
+    "topics": [
+      "Presenting ongoing projects and extracurriculars",
+      "Writing the research write-up: how specific to be",
+      "Why genuine interest beats CV-padding",
+      "Why you shouldn't let AI draft your SOP",
+      "MedSRT vs the CCMB Summer Training Program"
+    ],
+    "speakers": ["Dr. Oshin Puri"],
+    "speakerPhotos": [],
+    "highlight": "157 registrations",
+    "cta": ""
+  },
+  {
+    "slug": "medsrt-2026-guidance-session",
+    "title": "CSIR-CCMB MedSRT 2026 Application Guidance Session",
+    "date": "2026-10-21",
+    "time": "9:30 PM IST",
+    "start": "21:30",
+    "durationMin": 90,
+    "platform": "Google Meet",
+    "partner": "",
+    "description": "A free session for MedSRT 2026 applicants, held days before the 26 October deadline, led by students who had been through CCMB themselves.",
+    "topics": [
+      "Writing your SOP, without underselling or overselling",
+      "Building your CV for MedSRT",
+      "What to prepare before you apply",
+      "What to expect at CCMB"
+    ],
+    "speakers": ["Pearl Gomez", "Prathamesh", "Ram Guru Dev Palaparthi", "Vedanta Shikhar"],
+    "speakerPhotos": [
+      "/team/pearl-gomez.jpeg",
+      "/team/prathamesh-crop.jpg",
+      "/team/ram-guru-dev-palaparthi.jpeg",
+      "/team/vedanta-shikhar-crop.jpg"
+    ],
+    "highlight": "5 selections from 34 participants",
+    "cta": ""
+  }
+]

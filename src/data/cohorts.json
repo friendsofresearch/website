@@ -1,0 +1,18 @@
+{
+  "featured": {
+    "field": "Neurology",
+    "image": "cortical-neurons",
+    "status": "Starting January 2027",
+    "starts": "January 2027",
+    "mentor": "Led by a scientist from the University of Oxford",
+    "size": "5 to 10 students",
+    "output": "One systematic review and meta-analysis, written together"
+  },
+  "upcoming": [
+    { "field": "Ophthalmology", "image": "retina" },
+    { "field": "Oncology", "image": "bone-cancer-cell" },
+    { "field": "Microbiology", "image": "mrsa-neutrophil" },
+    { "field": "Cell biology", "image": "hela-cells" },
+    { "field": "Infectious disease", "image": "salmonella" }
+  ]
+}

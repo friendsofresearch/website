@@ -1,0 +1,41 @@
+{
+  "founders": [
+    {
+      "name": "Tilak Raj Prajapati",
+      "role": "Founder",
+      "batch": "Batch of 2022",
+      "college": "RUHS Medical College, Jaipur",
+      "photo": "/founders/tilak-raj-prajapati.webp"
+    },
+    {
+      "name": "Rudransh Nareda",
+      "role": "Co-founder · Tech Lead",
+      "batch": "Batch of 2022",
+      "college": "SMS Medical College, Jaipur",
+      "photo": "/founders/rudransh-nareda.png"
+    },
+    {
+      "name": "Lily Choudhary",
+      "role": "Co-founder · Planning & Strategy Lead",
+      "batch": "Batch of 2024",
+      "college": "SMS Medical College, Jaipur",
+      "photo": "/founders/lily-choudhary.webp"
+    },
+    {
+      "name": "Moulikta Rawat",
+      "role": "Co-founder · Communication Lead",
+      "batch": "Batch of 2024",
+      "college": "Sri Devaraj Urs Medical College",
+      "photo": "/founders/moulikta-rawat.png"
+    }
+  ],
+  "core": [
+    { "name": "Udiit Pareek", "role": "Social Media Manager", "detail": "Final MBBS, GMC Sri Ganganagar" },
+    { "name": "Keshav Banga", "role": "Director of Research Affairs", "detail": "Third MBBS, NIMS Jaipur" }
+  ],
+  "openRoles": [
+    { "role": "Operations Assistant", "detail": "Volunteer onboarding & coordination" },
+    { "role": "Director of Academic Affairs", "detail": "Sessions & learning resources" },
+    { "role": "Patron · Advisory", "detail": "Mentorship and strategic perspective, when requested" }
+  ]
+}

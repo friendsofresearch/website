@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "hippocampal-neuron",
+    "caption": "A cultured hippocampal neuron",
+    "title": "Cultured Rat Hippocampal Neuron (24327909026)",
+    "author": "ZEISS Microscopy from Germany",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cultured_Rat_Hippocampal_Neuron_(24327909026).jpg",
+    "src": "/research/hippocampal-neuron.jpg",
+    "width": 1280,
+    "height": 814
+  },
+  {
+    "slug": "axons",
+    "caption": "A dense network of axons",
+    "title": "Axons Al Dente",
+    "author": "MikeRoscopy",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Axons_Al_Dente.png",
+    "src": "/research/axons.jpg",
+    "width": 2200,
+    "height": 2200
+  },
+  {
+    "slug": "retina",
+    "caption": "Layers of nerve cells in the retina",
+    "title": "Layers of nerve cells in the retina",
+    "author": "National Institutes of Health (NIH)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Layers_of_nerve_cells_in_the_retina.jpg",
+    "src": "/research/retina.jpg",
+    "width": 1280,
+    "height": 887
+  },
+  {
+    "slug": "cortical-neurons",
+    "caption": "Cortical neurons growing in culture",
+    "title": "Rat primary cortical neuron culture, deconvolved z-stack overlay (30614937102)",
+    "author": "ZEISS Microscopy from Germany",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rat_primary_cortical_neuron_culture,_deconvolved_z-stack_overlay_(30614937102).jpg",
+    "src": "/research/cortical-neurons.jpg",
+    "width": 1100,
+    "height": 883
+  },
+  {
+    "slug": "hela-cells",
+    "caption": "HeLa cells, the first immortal human cell line",
+    "title": "HeLa-II",
+    "author": "National Institutes of Health (NIH)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:HeLa-II.jpg",
+    "src": "/research/hela-cells.jpg",
+    "width": 1100,
+    "height": 825
+  },
+  {
+    "slug": "bone-cancer-cell",
+    "caption": "A bone cancer cell, with mitochondria in yellow",
+    "title": "Bone cancer cell (20683459225)",
+    "author": "NIH Image Gallery from Bethesda, Maryland, USA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Bone_cancer_cell_(20683459225).jpg",
+    "src": "/research/bone-cancer-cell.jpg",
+    "width": 1280,
+    "height": 1187
+  },
+  {
+    "slug": "mrsa-neutrophil",
+    "caption": "MRSA bacteria and a human neutrophil",
+    "title": "Scanning electron micrograph of Methicillin-resistant Staphylococcus aureus (MRSA) and a dead Human neutrophil - NIAID",
+    "author": "NIAID_Flickr",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Scanning_electron_micrograph_of_Methicillin-resistant_Staphylococcus_aureus_(MRSA)_and_a_dead_Human_neutrophil_-_NIAID.jpg",
+    "src": "/research/mrsa-neutrophil.jpg",
+    "width": 1280,
+    "height": 914
+  },
+  {
+    "slug": "salmonella",
+    "caption": "Salmonella invading a human epithelial cell",
+    "title": "Salmonella Typhimurium invading a human epithelial cell - Scanning electron micrograph",
+    "author": "NIAID",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Salmonella_Typhimurium_invading_a_human_epithelial_cell_-_Scanning_electron_micrograph.jpg",
+    "src": "/research/salmonella.jpg",
+    "width": 1000,
+    "height": 1379
+  },
+  {
+    "slug": "hela-field",
+    "caption": "A field of HeLa cells",
+    "title": "HeLa-III",
+    "author": "National Institutes of Health (NIH)",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:HeLa-III.jpg",
+    "src": "/research/hela-field.jpg",
+    "width": 1100,
+    "height": 828
+  },
+  {
+    "slug": "microtubules",
+    "caption": "Microtubules at the leading edge of a cell",
+    "title": "Microtubules in the leading edge of a cell",
+    "author": "Pakorn Kanchanawong, National University of Singapore and National Heart, Lung, and Blood Institute, National Institutes of Health; and Clare Waterman, National Heart, Lung, and Blood Institute, National Institutes of Health",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Microtubules_in_the_leading_edge_of_a_cell.tif",
+    "src": "/research/microtubules.jpg",
+    "width": 1400,
+    "height": 1893
+  }
+]

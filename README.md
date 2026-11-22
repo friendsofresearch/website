@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Friends of Research website
 
-## Getting Started
+The public site for Friends of Research (FoR): **Democratising Research.**
+Live at https://friends-of-research.vercel.app (friendsofresearch.com once the domain is connected).
 
-First, run the development server:
+Next.js 16 (App Router, Cache Components), React 19, Tailwind 4, Motion. Deployed on Vercel in the Mumbai region (`bom1`).
+
+## Editing content
+
+Most changes are data edits, no component code needed:
+
+| What | File |
+|---|---|
+| Tagline, description, social and WhatsApp links, stats | `src/data/site.json` |
+| Founders, core team, open roles | `src/data/team.json` |
+| FoR sessions (shown on the home page and calendar) | `src/data/events.json` |
+| Outside deadlines and conferences on `/calendar` | `src/data/calendar.json` |
+| SRMA cohorts (featured + coming soon) | `src/data/cohorts.json` |
+| Image credits for third-party images | `src/data/credits.json` |
+
+Empty links in `site.json` (for example `volunteer`, `opportunities`, `instagram`) are hidden on the site until you fill them in.
+
+Third-party images live in `public/research/` and must have an entry in `credits.json` (title, author, licence, source). Use only public-domain or CC BY images.
+
+## Running locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploying
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Pushing to `main` deploys to production automatically. Other branches get preview URLs.
 
-## Learn More
+Commits must be authored as `friendsofresearch <friendsofresearch@gmail.com>` (set in this repo's git config) or Vercel's Hobby plan will refuse to build them.
 
-To learn more about Next.js, take a look at the following resources:
+## Pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/`: landing page
+- `/calendar`: sessions, deadlines and conferences; `/calendar.ics` is a subscribable feed
+- `/credits`: image attribution

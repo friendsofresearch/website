@@ -28,25 +28,28 @@ export async function getToday(): Promise<string> {
   return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 }
 
-// Sessions: upcoming (soonest first), then past (latest first).
+// Sessions: upcoming (soonest first, then any still without dates), then past (latest first).
+// An empty date means "dates to be announced": it is upcoming and stays off the calendar.
 export async function getEvents(): Promise<FoREvent[]> {
   const today = await getToday();
-  const withStatus = events.map((e) => ({ ...e, isPast: e.date < today }));
-  const upcoming = withStatus.filter((e) => !e.isPast).sort((a, b) => a.date.localeCompare(b.date));
+  const withStatus = events.map((e) => ({ ...e, isPast: e.date !== "" && e.date < today }));
+  const upcoming = withStatus
+    .filter((e) => !e.isPast)
+    .sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
   const past = withStatus.filter((e) => e.isPast).sort((a, b) => b.date.localeCompare(a.date));
   return [...upcoming, ...past];
 }
 
 // FoR sessions plus curated outside deadlines and conferences, in date order.
 export function getCalendarItems(): CalendarItem[] {
-  const sessions: CalendarItem[] = events.map((e) => ({
+  const sessions: CalendarItem[] = events.filter((e) => e.date).map((e) => ({
     id: e.slug,
     date: e.date,
     title: e.title,
     org: "Friends of Research",
     kind: "session",
     note: `${e.platform}. ${e.description}`,
-    url: `/#sessions`,
+    url: `/webinars#${e.slug}`,
     time: e.time,
     start: e.start,
     durationMin: e.durationMin,

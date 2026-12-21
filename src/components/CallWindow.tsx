@@ -1,11 +1,12 @@
 import Image from "next/image";
-import { MessageSquare, MicOff, MonitorUp, PhoneOff, Video } from "lucide-react";
+import { MessageSquare, MicOff, MonitorUp, PhoneOff, UserRound, Video } from "lucide-react";
 
 // One tidy call window, re-composed from real sessions. No face from a screenshot is published:
 // founders and guest speakers appear through their own headshots, a guest without one is a
 // blurred, named tile, and attendees are blurred and unnamed (scripts/blur-sessions.py).
 
-export type Tile = { kind: "headshot" | "guest" | "avatar" | "attendee"; src: string; name?: string };
+// "seat" is an empty place in an upcoming session, waiting for the reader.
+export type Tile = { kind: "headshot" | "guest" | "avatar" | "attendee" | "seat"; src: string; name?: string };
 export type Call = {
   layout: "grid" | "spotlight" | "stage";
   stage?: { src: string; alt: string };
@@ -17,7 +18,14 @@ const avatarTones = ["#1f3b5c", "#2b2a45", "#203f3c"];
 function TileView({ t, i, big = false }: { t: Tile; i: number; big?: boolean }) {
   return (
     <div className="relative min-h-0 overflow-hidden rounded-[0.7rem] bg-[#1a212d]">
-      {t.kind === "headshot" ? (
+      {t.kind === "seat" ? (
+        <div className="absolute inset-1 grid place-items-center rounded-[0.55rem] border border-dashed border-white/20 text-on-night/45">
+          <span className="flex flex-col items-center gap-1 text-[0.7rem] sm:text-xs">
+            <UserRound aria-hidden className="size-5" />
+            Your seat
+          </span>
+        </div>
+      ) : t.kind === "headshot" ? (
         <Image
           src={t.src}
           alt=""

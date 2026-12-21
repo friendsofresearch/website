@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getEvents, type FoREvent } from "@/lib/events";
 import { CallWindow, type Call } from "@/components/CallWindow";
 import { Reveal } from "@/components/motion/Reveal";
 
 export const sessionDate = (iso: string) =>
-  new Date(`${iso}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+  iso
+    ? new Date(`${iso}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })
+    : "Dates to be announced";
 
 const initials = (name: string) =>
   name
@@ -50,7 +52,16 @@ export function WebinarCard({ e }: { e: FoREvent }) {
       <div className="mt-4">
         <Speakers e={e} />
       </div>
-      {e.highlight && <p className="mt-auto pt-5 text-lg font-medium tracking-tight text-brand">{e.highlight}</p>}
+      {(e.highlight || (!e.isPast && e.register)) && (
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-5">
+          {e.highlight && <p className="text-lg font-medium tracking-tight text-brand">{e.highlight}</p>}
+          {!e.isPast && e.register && (
+            <a href={e.register} target="_blank" rel="noopener noreferrer" className="ts-button !text-[0.95rem]">
+              Register <ArrowUpRight aria-hidden className="size-4" />
+            </a>
+          )}
+        </div>
+      )}
     </article>
   );
 }
@@ -77,7 +88,7 @@ export async function Sessions() {
       {events.length === 0 ? (
         <p className="container-x mt-10 text-muted">No webinars yet. Check the calendar for what&apos;s next.</p>
       ) : (
-        <div className="container-x mt-10 grid gap-x-6 gap-y-12 md:mt-12 md:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
+        <div className="container-x mt-10 grid gap-x-8 gap-y-12 md:mt-12 md:grid-cols-2 [&>*]:min-w-0">
           {events.map((e, i) => (
             <Reveal key={e.slug} delay={i * 0.05}>
               <WebinarCard e={e} />

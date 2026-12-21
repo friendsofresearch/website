@@ -1,5 +1,92 @@
 [
   {
+    "slug": "basics-of-research-workshop",
+    "title": "The Basics of Research: a 3-day workshop",
+    "date": "",
+    "time": "",
+    "start": "",
+    "durationMin": 0,
+    "platform": "Online",
+    "partner": "",
+    "description": "A free three-day online workshop that takes you from a research question to a manuscript. Led by Keshav Banga, Director of Research Affairs at Friends of Research, with 10+ publications and 50+ peer reviews. Ends with a completion test and a certificate.",
+    "topics": [
+      "Day 1: Fundamentals of medical research and literature search",
+      "Day 2: Research methodology, biostatistics and research ethics",
+      "Day 3: Manuscript preparation and publication"
+    ],
+    "speakers": [
+      "Keshav Banga"
+    ],
+    "speakerPhotos": [
+      "/team/keshav-banga.jpg"
+    ],
+    "highlight": "Free · 30 seats",
+    "register": "",
+    "days": [
+      {
+        "title": "Fundamentals of medical research and literature search",
+        "topics": [
+          "Introduction to medical research",
+          "Evidence-based medicine",
+          "Types of research and study designs",
+          "Identifying research gaps and choosing a topic",
+          "Research questions with the PICO framework",
+          "Objectives and hypotheses",
+          "Literature search: PubMed, Google Scholar and other databases",
+          "Screening the literature and selecting articles",
+          "How an MBBS student can start research"
+        ]
+      },
+      {
+        "title": "Research methodology, biostatistics and research ethics",
+        "topics": [
+          "Developing a research protocol",
+          "Sampling methods and sample size",
+          "Variables, outcomes and data collection tools",
+          "Questionnaire design",
+          "Data management in Excel or Google Sheets",
+          "Introduction to SPSS",
+          "Research ethics and Institutional Ethics Committee approval",
+          "Critical appraisal of published research"
+        ]
+      },
+      {
+        "title": "Manuscript preparation and publication",
+        "topics": [
+          "Structure of a research manuscript",
+          "Tables and figures",
+          "Referencing and citation management",
+          "Publication ethics: plagiarism, authorship and conflicts of interest",
+          "Choosing a journal: indexing, scope and predatory journals",
+          "The submission process",
+          "Peer review, responding to reviewers and revisions"
+        ]
+      }
+    ],
+    "call": {
+      "layout": "spotlight",
+      "tiles": [
+        {
+          "kind": "headshot",
+          "src": "/team/keshav-banga.jpg",
+          "name": "Keshav Banga"
+        },
+        {
+          "kind": "seat",
+          "src": "seat-1"
+        },
+        {
+          "kind": "seat",
+          "src": "seat-2"
+        },
+        {
+          "kind": "seat",
+          "src": "seat-3"
+        }
+      ]
+    }
+  },
+  {
     "slug": "srfp-2027-qna-dr-oshin-puri",
     "title": "SRFP 2027 Application Q&A with Dr. Oshin Puri",
     "date": "2026-11-15",
@@ -23,7 +110,6 @@
       ""
     ],
     "highlight": "157 registrations",
-    "cta": "",
     "call": {
       "layout": "spotlight",
       "tiles": [
@@ -56,7 +142,9 @@
           "src": "/sessions/srfp-2027/a2.jpg"
         }
       ]
-    }
+    },
+    "days": [],
+    "register": ""
   },
   {
     "slug": "medsrt-2026-guidance-session",
@@ -87,7 +175,6 @@
       "/team/vedanta-shikhar-crop.jpg"
     ],
     "highlight": "5 selections from 34 participants",
-    "cta": "",
     "call": {
       "layout": "grid",
       "tiles": [
@@ -131,7 +218,9 @@
           "src": "/sessions/medsrt-2026/a1.jpg"
         }
       ]
-    }
+    },
+    "days": [],
+    "register": ""
   },
   {
     "slug": "cv-building-session",
@@ -156,7 +245,6 @@
       "/team/prathamesh-crop.jpg"
     ],
     "highlight": "",
-    "cta": "",
     "call": {
       "layout": "stage",
       "stage": {
@@ -180,6 +268,8 @@
           "name": "Tilak Raj Prajapati"
         }
       ]
-    }
+    },
+    "days": [],
+    "register": ""
   }
 ]

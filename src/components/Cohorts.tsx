@@ -21,7 +21,7 @@ export function Cohorts() {
   ];
 
   return (
-    <section id="cohorts" aria-labelledby="cohorts-title" className="bg-paper pt-20 md:pt-28">
+    <section id="cohorts" aria-labelledby="cohorts-title" className="bg-paper pb-20 pt-20 md:pb-28 md:pt-28">
       <div className="container-x grid gap-y-8 md:grid-cols-[3fr_5fr]">
         <Reveal>
           <h2 id="cohorts-title" className="title-l">

@@ -2,17 +2,99 @@
   "featured": {
     "field": "Neurology",
     "image": "cortical-neurons",
-    "status": "Starting January 2027",
-    "starts": "January 2027",
+    "status": "Running · Full",
+    "starts": "Started 14 December 2026",
     "mentor": "Led by a scientist from the University of Oxford",
-    "size": "5 to 10 students",
-    "output": "One systematic review and meta-analysis, written together"
+    "size": "6 students, from India and abroad",
+    "output": "One systematic review and meta-analysis, written together",
+    "sessions": [
+      {
+        "title": "Session 1: what an SRMA is",
+        "platform": "Google Meet",
+        "call": {
+          "layout": "stage",
+          "stage": {
+            "src": "/sessions/neuro-cohort/slide.jpg",
+            "alt": "A slide explaining systematic reviews, meta-analysis and how to read a forest plot"
+          },
+          "tiles": [
+            {
+              "kind": "headshot",
+              "src": "/founders/tilak-raj-prajapati.webp",
+              "name": "Tilak Raj Prajapati"
+            },
+            {
+              "kind": "headshot",
+              "src": "/founders/rudransh-nareda.png",
+              "name": "Rudransh Nareda"
+            },
+            {
+              "kind": "attendee",
+              "src": "/sessions/neuro-cohort/a1.jpg"
+            },
+            {
+              "kind": "attendee",
+              "src": "/sessions/neuro-cohort/a2.jpg"
+            },
+            {
+              "kind": "attendee",
+              "src": "/sessions/neuro-cohort/a3.jpg"
+            },
+            {
+              "kind": "attendee",
+              "src": "/sessions/neuro-cohort/a4.jpg"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Searching MeSH together",
+        "platform": "Google Meet",
+        "call": {
+          "layout": "stage",
+          "stage": {
+            "src": "/sessions/neuro-mesh/screen.jpg",
+            "alt": "The NIH MeSH search page, shared on screen during a cohort session"
+          },
+          "tiles": [
+            {
+              "kind": "headshot",
+              "src": "/founders/rudransh-nareda.png",
+              "name": "Rudransh Nareda"
+            },
+            {
+              "kind": "attendee",
+              "src": "/sessions/neuro-cohort/a1.jpg"
+            },
+            {
+              "kind": "attendee",
+              "src": "/sessions/neuro-cohort/a2.jpg"
+            }
+          ]
+        }
+      }
+    ]
   },
   "upcoming": [
-    { "field": "Ophthalmology", "image": "retina" },
-    { "field": "Oncology", "image": "bone-cancer-cell" },
-    { "field": "Microbiology", "image": "mrsa-neutrophil" },
-    { "field": "Cell biology", "image": "hela-cells" },
-    { "field": "Infectious disease", "image": "salmonella" }
+    {
+      "field": "Ophthalmology",
+      "image": "retina"
+    },
+    {
+      "field": "Oncology",
+      "image": "bone-cancer-cell"
+    },
+    {
+      "field": "Microbiology",
+      "image": "mrsa-neutrophil"
+    },
+    {
+      "field": "Cell biology",
+      "image": "hela-cells"
+    },
+    {
+      "field": "Infectious disease",
+      "image": "salmonella"
+    }
   ]
 }

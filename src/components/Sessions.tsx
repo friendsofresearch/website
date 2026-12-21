@@ -1,17 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MonitorPlay } from "lucide-react";
-import { getEvents } from "@/lib/events";
+import { ArrowRight } from "lucide-react";
+import { getEvents, type FoREvent } from "@/lib/events";
+import { CallWindow, type Call } from "@/components/CallWindow";
 import { Reveal } from "@/components/motion/Reveal";
 
-const parts = (iso: string) => {
-  const d = new Date(`${iso}T00:00:00`);
-  return {
-    day: d.toLocaleDateString("en-IN", { day: "2-digit" }),
-    month: d.toLocaleDateString("en-IN", { month: "short" }),
-    year: d.getFullYear(),
-  };
-};
+export const sessionDate = (iso: string) =>
+  new Date(`${iso}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 
 const initials = (name: string) =>
   name
@@ -21,100 +16,83 @@ const initials = (name: string) =>
     .join("")
     .slice(0, 2);
 
+export function Speakers({ e }: { e: FoREvent }) {
+  return (
+    <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      {e.speakers.map((s, j) => (
+        <li key={s} className="flex items-center gap-2">
+          {e.speakerPhotos[j] ? (
+            <Image src={e.speakerPhotos[j]} alt="" width={28} height={28} className="size-7 rounded-full object-cover object-top" />
+          ) : (
+            <span className="grid size-7 place-items-center rounded-full bg-brand text-[0.65rem] text-white">{initials(s)}</span>
+          )}
+          <span className="text-sm">{s}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Every webinar gets the same card: no single session is featured over the others.
+export function WebinarCard({ e }: { e: FoREvent }) {
+  return (
+    <article className="flex h-full flex-col">
+      <CallWindow call={e.call as Call} title={e.title} platform={e.platform} compact />
+      <p className="mt-5 text-sm text-muted">
+        {sessionDate(e.date)} · {e.platform}
+        {e.isPast ? "" : " · Upcoming"}
+      </p>
+      <h3 className="mt-1.5 text-xl font-medium leading-snug tracking-tight sm:text-2xl">
+        <Link href={`/webinars#${e.slug}`} className="hover:text-brand">
+          {e.title}
+        </Link>
+      </h3>
+      <div className="mt-4">
+        <Speakers e={e} />
+      </div>
+      {e.highlight && <p className="mt-auto pt-5 text-lg font-medium tracking-tight text-brand">{e.highlight}</p>}
+    </article>
+  );
+}
+
 export async function Sessions() {
   const events = await getEvents();
 
   return (
-    <section id="sessions" className="pt-28 md:pt-36">
-      <div className="container-x">
-        <Reveal className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <h2 className="display max-w-3xl text-[2.6rem] leading-[1.04] sm:text-6xl">
-              Hear it from people who&apos;ve been through it.
-            </h2>
-            <p className="mt-5 max-w-[60ch] text-lg text-muted">
-              Free online sessions on applications, SOPs and CVs, led by students and doctors who got in.
-            </p>
-          </div>
-          <Link href="/calendar" className="btn-quiet">
-            Full calendar <ArrowRight className="size-4" />
-          </Link>
+    <section id="sessions" aria-labelledby="sessions-title" className="bg-paper-2 pb-20 pt-20 md:pb-28 md:pt-28">
+      <div className="container-x grid gap-y-6 md:grid-cols-[3fr_5fr]">
+        <Reveal>
+          <h2 id="sessions-title" className="title-l">
+            Everything happens on a call.
+          </h2>
         </Reveal>
+        <Reveal delay={0.06} className="md:pl-[clamp(1rem,2.4vw,2.5rem)] md:pt-3">
+          <p className="lede max-w-[46ch] text-muted">
+            We&apos;re online only. Webinars, cohort meetings and mentoring run on Google Meet and Zoom, so it
+            doesn&apos;t matter where in the world you study.
+          </p>
+        </Reveal>
+      </div>
 
-        {events.length === 0 && <p className="mt-12 text-muted">No sessions yet. Check the calendar for what&apos;s next.</p>}
-
-        <div className="mt-14 space-y-4">
-          {events.map((e, i) => {
-            const p = parts(e.date);
-            return (
-              <Reveal
-                as="article"
-                key={e.slug}
-                delay={i * 0.06}
-                className="group grid gap-8 rounded-[1.75rem] border border-line bg-card p-7 transition-colors duration-500 hover:border-brand/40 sm:p-9 lg:grid-cols-[9rem_1fr_17rem]"
-              >
-                {/* Date block */}
-                <div className="flex items-baseline gap-3 lg:flex-col lg:gap-0">
-                  <span className="display text-6xl text-brand-ink lg:text-7xl">{p.day}</span>
-                  <span className="font-display text-lg font-bold text-fg">
-                    {p.month} {p.year}
-                  </span>
-                  <span className={`mt-0 text-xs font-bold uppercase tracking-wider lg:mt-3 ${e.isPast ? "text-muted" : "text-ok"}`}>
-                    {e.isPast ? "Past session" : "Upcoming"}
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="font-display text-2xl font-bold leading-snug text-fg sm:text-[1.7rem]">{e.title}</h3>
-                  <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-muted">
-                    <span className="inline-flex items-center gap-1.5">
-                      <MonitorPlay className="size-4 text-brand-ink" /> {e.platform}, {e.time}
-                    </span>
-                    {e.partner && <span>{e.partner}</span>}
-                  </p>
-                  <p className="mt-5 max-w-[62ch] text-fg/85">{e.description}</p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {e.topics.map((t) => (
-                      <li key={t} className="rounded-full bg-surface px-3.5 py-1.5 text-sm text-fg/85">
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Speakers + outcome */}
-                <div className="flex flex-col justify-between gap-6 rounded-[1.25rem] bg-surface p-5">
-                  <div>
-                    <p className="text-xs font-bold text-muted">{e.speakers.length > 1 ? "Speakers" : "Speaker"}</p>
-                    <ul className="mt-3 space-y-2.5">
-                      {e.speakers.map((s, j) => (
-                        <li key={s} className="flex items-center gap-3 text-sm font-semibold text-fg">
-                          {e.speakerPhotos[j] ? (
-                            <Image
-                              src={e.speakerPhotos[j]}
-                              alt=""
-                              width={36}
-                              height={36}
-                              className="size-9 rounded-full object-cover object-top"
-                            />
-                          ) : (
-                            <span className="grid size-9 place-items-center rounded-full bg-brand font-display text-xs font-extrabold text-white">
-                              {initials(s)}
-                            </span>
-                          )}
-                          {s}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  {e.highlight && (
-                    <p className="border-t border-line pt-4 font-display text-xl font-extrabold text-brand-ink">{e.highlight}</p>
-                  )}
-                </div>
-              </Reveal>
-            );
-          })}
+      {events.length === 0 ? (
+        <p className="container-x mt-10 text-muted">No webinars yet. Check the calendar for what&apos;s next.</p>
+      ) : (
+        <div className="container-x mt-10 grid gap-x-6 gap-y-12 md:mt-12 md:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
+          {events.map((e, i) => (
+            <Reveal key={e.slug} delay={i * 0.05}>
+              <WebinarCard e={e} />
+            </Reveal>
+          ))}
         </div>
+      )}
+
+      <div className="container-x mt-12 flex flex-wrap gap-x-8 gap-y-3 text-lg">
+        <Link href="/webinars" className="link inline-flex items-center gap-1.5">
+          All webinars <ArrowRight aria-hidden className="size-4" />
+        </Link>
+        <Link href="/calendar" className="link inline-flex items-center gap-1.5">
+          Calendar <ArrowRight aria-hidden className="size-4" />
+        </Link>
       </div>
     </section>
   );

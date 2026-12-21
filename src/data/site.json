@@ -2,20 +2,36 @@
   "name": "Friends of Research",
   "short": "FoR",
   "tagline": "Democratising Research.",
-  "description": "A student-run community bringing research culture to peripheral medical colleges of India. Free databases, sessions and resources, plus mentor-led SRMA cohorts where students write a paper together.",
+  "description": "A student-run research community for medical students and graduates anywhere in the world. Free webinars, databases and resources, plus mentor-led SRMA cohorts where members write a paper together.",
   "domain": "friendsofresearch.com",
   "links": {
     "whatsapp": "https://chat.whatsapp.com/B5FcpnxoSuHGQIlRiTNoWV",
     "linkedin": "https://www.linkedin.com/company/friends-of-research/",
-    "volunteer": "",
     "opportunities": "",
     "instagram": "",
-    "email": ""
+    "email": "",
+    "volunteerPortal": ""
   },
   "stats": [
-    { "value": 472, "suffix": "", "label": "research opportunities curated for MBBS students" },
-    { "value": 157, "suffix": "", "label": "students registered for our SRFP Q&A" },
-    { "value": 5, "suffix": "", "label": "MedSRT selections from our first session" },
-    { "value": 100, "suffix": "%", "label": "student-run, by volunteers across India" }
+    {
+      "value": 472,
+      "suffix": "",
+      "label": "research opportunities curated for MBBS students"
+    },
+    {
+      "value": 157,
+      "suffix": "",
+      "label": "students registered for our SRFP Q&A"
+    },
+    {
+      "value": 5,
+      "suffix": "",
+      "label": "MedSRT selections from our first session"
+    },
+    {
+      "value": 100,
+      "suffix": "%",
+      "label": "student-run, by volunteers across India"
+    }
   ]
 }

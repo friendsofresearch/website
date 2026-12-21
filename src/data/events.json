@@ -16,10 +16,47 @@
       "Why you shouldn't let AI draft your SOP",
       "MedSRT vs the CCMB Summer Training Program"
     ],
-    "speakers": ["Dr. Oshin Puri"],
-    "speakerPhotos": [],
+    "speakers": [
+      "Dr. Oshin Puri"
+    ],
+    "speakerPhotos": [
+      ""
+    ],
     "highlight": "157 registrations",
-    "cta": ""
+    "cta": "",
+    "call": {
+      "layout": "spotlight",
+      "tiles": [
+        {
+          "kind": "guest",
+          "src": "/sessions/srfp-2027/oshin.jpg",
+          "name": "Dr. Oshin Puri"
+        },
+        {
+          "kind": "headshot",
+          "src": "/founders/moulikta-rawat.png",
+          "name": "Moulikta Rawat"
+        },
+        {
+          "kind": "headshot",
+          "src": "/founders/tilak-raj-prajapati.webp",
+          "name": "Tilak Raj Prajapati"
+        },
+        {
+          "kind": "headshot",
+          "src": "/founders/lily-choudhary.webp",
+          "name": "Lily Choudhary"
+        },
+        {
+          "kind": "attendee",
+          "src": "/sessions/srfp-2027/a1.jpg"
+        },
+        {
+          "kind": "attendee",
+          "src": "/sessions/srfp-2027/a2.jpg"
+        }
+      ]
+    }
   },
   {
     "slug": "medsrt-2026-guidance-session",
@@ -37,7 +74,12 @@
       "What to prepare before you apply",
       "What to expect at CCMB"
     ],
-    "speakers": ["Pearl Gomez", "Prathamesh", "Ram Guru Dev Palaparthi", "Vedanta Shikhar"],
+    "speakers": [
+      "Pearl Gomez",
+      "Prathamesh Jha",
+      "Ram Guru Dev Palaparthi",
+      "Vedanta Shikhar"
+    ],
     "speakerPhotos": [
       "/team/pearl-gomez.jpeg",
       "/team/prathamesh-crop.jpg",
@@ -45,6 +87,99 @@
       "/team/vedanta-shikhar-crop.jpg"
     ],
     "highlight": "5 selections from 34 participants",
-    "cta": ""
+    "cta": "",
+    "call": {
+      "layout": "grid",
+      "tiles": [
+        {
+          "kind": "headshot",
+          "src": "/team/pearl-gomez.jpeg",
+          "name": "Pearl Gomez"
+        },
+        {
+          "kind": "headshot",
+          "src": "/team/prathamesh-crop.jpg",
+          "name": "Prathamesh Jha"
+        },
+        {
+          "kind": "headshot",
+          "src": "/team/ram-guru-dev-palaparthi.jpeg",
+          "name": "Ram Guru Dev Palaparthi"
+        },
+        {
+          "kind": "headshot",
+          "src": "/team/vedanta-shikhar-crop.jpg",
+          "name": "Vedanta Shikhar"
+        },
+        {
+          "kind": "headshot",
+          "src": "/founders/tilak-raj-prajapati.webp",
+          "name": "Tilak Raj Prajapati"
+        },
+        {
+          "kind": "headshot",
+          "src": "/founders/moulikta-rawat.png",
+          "name": "Moulikta Rawat"
+        },
+        {
+          "kind": "headshot",
+          "src": "/founders/rudransh-nareda.png",
+          "name": "Rudransh Nareda"
+        },
+        {
+          "kind": "attendee",
+          "src": "/sessions/medsrt-2026/a1.jpg"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "cv-building-session",
+    "title": "Building a Medical Student's CV",
+    "date": "2026-11-30",
+    "time": "8:30 PM IST",
+    "start": "20:30",
+    "durationMin": 117,
+    "platform": "Zoom",
+    "partner": "In collaboration with SMAK (Society for Medical Academia and Knowledge)",
+    "description": "What to build, how to build it, where to find it, and how to record it honestly. Prathamesh Jha, a CSIR-CCMB MedSRT 2025 selectee, walked through a nine-part framework for a CV that gets you selected. Hosted by Moulikta.",
+    "topics": [
+      "A CV is a record of evidence, not claims",
+      "Go narrow: depth in two or three interests",
+      "Dissemination is the step that counts",
+      "Keep one master CV, tailor a copy for each application"
+    ],
+    "speakers": [
+      "Prathamesh Jha"
+    ],
+    "speakerPhotos": [
+      "/team/prathamesh-crop.jpg"
+    ],
+    "highlight": "",
+    "cta": "",
+    "call": {
+      "layout": "stage",
+      "stage": {
+        "src": "/sessions/cv-building/slide.jpg",
+        "alt": "The speaker slide shared during the session"
+      },
+      "tiles": [
+        {
+          "kind": "headshot",
+          "src": "/team/prathamesh-crop.jpg",
+          "name": "Prathamesh Jha"
+        },
+        {
+          "kind": "headshot",
+          "src": "/founders/moulikta-rawat.png",
+          "name": "Moulikta Rawat"
+        },
+        {
+          "kind": "headshot",
+          "src": "/founders/tilak-raj-prajapati.webp",
+          "name": "Tilak Raj Prajapati"
+        }
+      ]
+    }
   }
 ]

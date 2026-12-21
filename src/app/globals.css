@@ -1,78 +1,73 @@
 @import "tailwindcss";
 
-/* Semantic tokens. Light by default, dark via prefers-color-scheme. Brand blue stays recognisable in both. */
+/*
+  FoR web, 2027 redesign.
+  One fixed art direction (not light/dark swapping): a dark, film-like opening and breaks,
+  a cool paper body. Colour comes from the material: microscopy blues, ink, paper.
+  FoR blue is the single accent. Cyan only ever sits on dark.
+*/
 :root {
-  --bg: #fbfcfe;
-  --surface: #f1f5fb;
-  --card: #ffffff;
-  --fg: #0e1a2f;
-  --muted: #56627a;
-  --line: #dfe7f2;
+  --paper: #f3f5f8;
+  --paper-2: #e9edf2;
+  --card: #fbfcfd;
+  --ink: #0a1220;
+  --muted: #586374;
+  --line: rgb(10 18 32 / 0.12);
   --brand: #0b6fce;
-  --brand-strong: #0858a8;
-  --brand-soft: #e5effb;
-  --brand-ink: #0b6fce; /* brand used as text on bg */
-  --on-brand: #ffffff;
-  --ok: #10805a;
-  --ok-soft: #e2f4ec;
-  --warn: #a35f00;
-  --warn-soft: #fdf1dc;
-  --shadow: 13 54 110;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #080e19;
-    --surface: #0e1726;
-    --card: #111c2e;
-    --fg: #e8eef7;
-    --muted: #97a5ba;
-    --line: #1d2a40;
-    --brand: #1a7ee0;
-    --brand-strong: #3b93ec;
-    --brand-soft: #10253f;
-    --brand-ink: #6fb2f5;
-    --on-brand: #ffffff;
-    --ok: #4cc493;
-    --ok-soft: #0f2a22;
-    --warn: #f0b35a;
-    --warn-soft: #2b2010;
-    --shadow: 0 0 0;
-  }
+  --brand-deep: #0858a8;
+  --navy: #062b57;
+  --night: #050a13;
+  --night-2: #0b1422;
+  --cyan: #5ce1e6;
+  --on-night: #e9eef5;
+  --on-night-muted: rgb(233 238 245 / 0.62);
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
   --color-card: var(--card);
-  --color-fg: var(--fg);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-brand: var(--brand);
-  --color-brand-strong: var(--brand-strong);
-  --color-brand-soft: var(--brand-soft);
-  --color-brand-ink: var(--brand-ink);
-  --color-on-brand: var(--on-brand);
-  --color-ok: var(--ok);
-  --color-ok-soft: var(--ok-soft);
-  --color-warn: var(--warn);
-  --color-warn-soft: var(--warn-soft);
-  --font-sans: var(--font-open-sans);
-  --font-display: var(--font-montserrat);
+  --color-brand-deep: var(--brand-deep);
+  --color-navy: var(--navy);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-cyan: var(--cyan);
+  --color-on-night: var(--on-night);
+  --font-sans: var(--font-instrument);
+  --font-display: var(--font-instrument);
+
+  /* Aliases for the calendar, credits and 404 pages, so they follow the new palette. */
+  --color-fg: var(--ink);
+  --color-bg: var(--paper);
+  --color-surface: var(--paper-2);
+  --color-brand-ink: var(--brand);
+  --color-brand-strong: var(--brand-deep);
+  --color-brand-soft: #e3edf8;
+  --color-on-brand: #ffffff;
+  --color-ok: #10805a;
+  --color-ok-soft: #e2f4ec;
+  --color-warn: #a35f00;
+  --color-warn-soft: #fdf1dc;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: light dark;
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--bg);
-  color: var(--fg);
+  background: var(--paper);
+  color: var(--ink);
+  font-feature-settings: "ss01", "cv11";
 }
 
 section[id] {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 80px;
 }
 
 ::selection {
@@ -82,44 +77,175 @@ section[id] {
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-12;
   }
-  /* Radius system: interactive = pill, panels = 28px (rounded-[1.75rem]), small tiles = 16px. */
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand px-6 py-3 font-display text-[0.95rem] font-bold text-on-brand shadow-[0_10px_30px_-12px_rgb(var(--shadow)/0.6)] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-brand-strong active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+
+  /* Headings: native spacing, medium weight. Size carries the hierarchy, not boldness. */
+  .title-xl {
+    font-weight: 500;
+    letter-spacing: -0.028em;
+    line-height: 0.98;
+    font-size: clamp(2.9rem, 8.4vw, 9.5rem);
+    text-wrap: balance;
   }
-  .btn-quiet {
-    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line bg-card px-6 py-3 font-display text-[0.95rem] font-bold text-fg transition-[transform,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-brand active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+  .title-l {
+    font-weight: 500;
+    letter-spacing: -0.022em;
+    line-height: 1.02;
+    font-size: clamp(2.3rem, 5.2vw, 5.4rem);
+    text-wrap: balance;
   }
-  .btn-on-brand {
-    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-6 py-3 font-display text-[0.95rem] font-bold text-[#0b6fce] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98];
+  .title-m {
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    font-size: clamp(1.6rem, 2.6vw, 2.6rem);
+    text-wrap: balance;
   }
-  .btn-on-brand-ghost {
-    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/50 px-6 py-3 font-display text-[0.95rem] font-bold text-white transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-white/10 active:translate-y-0 active:scale-[0.98];
+  .lede {
+    font-size: clamp(1.1rem, 1.35vw, 1.4rem);
+    line-height: 1.45;
+    text-wrap: pretty;
   }
+  .hairline {
+    border-color: var(--line);
+  }
+
+  /* Legacy helpers used by the calendar, credits and 404 pages. */
   .display {
-    @apply font-display font-extrabold tracking-[-0.035em] text-fg;
+    font-weight: 500;
+    letter-spacing: -0.022em;
+    color: var(--ink);
   }
   .eyebrow {
-    @apply font-display text-xs font-bold uppercase tracking-[0.2em] text-brand-ink;
+    color: var(--muted);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 font-medium text-white transition-colors hover:bg-brand-deep;
+  }
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 px-6 py-3 font-medium text-ink transition-colors hover:border-ink;
   }
 }
 
-.grain {
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* ---------- Folded-corner button (Taste Skill "fold"): the corner of a page. ---------- */
+.ts-button {
+  --ts-fill: var(--brand);
+  --ts-label: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: 3.125em;
+  padding: 0.78em 1.65em 0.78em min(1.42em, 24px);
+  border: 0;
+  color: var(--ts-label);
+  background: transparent;
+  text-decoration: none;
+  font: inherit;
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  font-weight: 590;
+  line-height: 1.28;
+  cursor: pointer;
+  touch-action: manipulation;
 }
-@media (prefers-color-scheme: dark) {
-  .grain {
-    opacity: 0.06;
+.ts-button::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  background: var(--ts-fill);
+  --fold: 0.68em;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--fold)), calc(100% - var(--fold)) 100%, 0 100%);
+}
+.ts-button::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: 1.12em;
+  height: 1.12em;
+  background: color-mix(in srgb, var(--ts-fill) 62%, #000);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  transform-origin: bottom right;
+  transform: scale(0.6);
+}
+.ts-button.is-paper {
+  --ts-fill: var(--on-night);
+  --ts-label: var(--night);
+}
+.ts-button.is-paper::after {
+  background: #9fb0c6;
+}
+.ts-button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ts-button::before,
+  .ts-button::after {
+    transition: transform 230ms cubic-bezier(0.23, 1, 0.32, 1), clip-path 230ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ts-button:hover::before {
+    --fold: 1.12em;
+  }
+  .ts-button:hover::after {
+    transform: scale(1);
+  }
+}
+.ts-button:active::before {
+  --fold: 0.2em;
+}
+.ts-button:active::after {
+  transform: scale(0.18);
+}
+@media (forced-colors: active) {
+  .ts-button {
+    border: 1px solid;
+  }
+  .ts-button::before,
+  .ts-button::after {
+    display: none;
   }
 }
 
-/* Hero entrance in pure CSS so it plays on first paint, before JS hydrates. */
+/* Quiet text link with an underline that draws in. */
+.link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .link:hover {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+}
+
+/* Film grain on dark sections only. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Opening entrance in CSS so it plays on first paint, before hydration. */
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -127,21 +253,41 @@ section[id] {
   }
 }
 .rise {
-  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: var(--d, 0s);
 }
 
-/* Marquee (one per page). Paused for reduced motion. */
 @keyframes marquee {
   to {
     transform: translateX(-50%);
   }
 }
 .marquee-track {
-  animation: marquee 48s linear infinite;
+  animation: marquee 60s linear infinite;
 }
 .marquee:hover .marquee-track {
   animation-play-state: paused;
+}
+
+/* Range input used as the seam handle: invisible track, full-size hit area. */
+.seam-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+.seam-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 44px;
+  height: 100%;
+  min-height: 44px;
+  background: transparent;
+}
+.seam-range::-moz-range-thumb {
+  width: 44px;
+  height: 100%;
+  border: 0;
+  background: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -152,4 +298,62 @@ section[id] {
   .rise {
     animation: none;
   }
+}
+
+/* Blog article typography. */
+.prose-for {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: rgb(10 18 32 / 0.88);
+}
+.prose-for > * + * {
+  margin-top: 1.1em;
+}
+.prose-for h2 {
+  margin-top: 2.2em;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.prose-for h3 {
+  margin-top: 1.8em;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.prose-for a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-for ul,
+.prose-for ol {
+  padding-left: 1.3em;
+}
+.prose-for ul {
+  list-style: disc;
+}
+.prose-for ol {
+  list-style: decimal;
+}
+.prose-for li + li {
+  margin-top: 0.5em;
+}
+.prose-for strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.prose-for blockquote {
+  border-left: 2px solid var(--brand);
+  padding-left: 1em;
+  color: var(--muted);
+}
+.prose-for hr {
+  margin: 2.5em 0;
+  border-color: var(--line);
+}
+.prose-for img {
+  border-radius: 1rem;
 }

@@ -17,8 +17,12 @@ Most changes are data edits, no component code needed:
 | Outside deadlines and conferences on `/calendar` | `src/data/calendar.json` |
 | SRMA cohorts (featured + coming soon) | `src/data/cohorts.json` |
 | Image credits for third-party images | `src/data/credits.json` |
+| Opportunities database (472 listings) | `src/data/opportunities.json`, rebuilt with `python scripts/build-opportunities.py "../MBBS Opportunities India"` |
+| ICMR STS selected topics | `src/data/icmr-sts.json`, rebuilt with `python scripts/build-icmr-sts.py "../ICMR STS Projects - From Web.xlsx"` |
+| Webinar call windows (blurred tiles) | `public/sessions/`, made by `python scripts/blur-sessions.py <screenshots folder> <frame.png>` |
+| Blog posts | `src/content/blog/*.md` (copy `_template.md`; `draft: true` keeps a post off the live site) |
 
-Empty links in `site.json` (for example `volunteer`, `opportunities`, `instagram`) are hidden on the site until you fill them in.
+Empty links in `site.json` (for example `volunteerPortal`, `instagram`) are hidden on the site until you fill them in.
 
 Third-party images live in `public/research/` and must have an entry in `credits.json` (title, author, licence, source). Use only public-domain or CC BY images.
 
@@ -40,5 +44,10 @@ Commits must be authored as `friendsofresearch <friendsofresearch@gmail.com>` (s
 ## Pages
 
 - `/`: landing page
+- `/webinars`: every webinar, at equal weight
+- `/opportunities`: the opportunities database (search, seven sections, `/opportunities/method`)
+- `/icmr-sts`: searchable ICMR STS selected topics
+- `/volunteer`: the volunteer programme (links to the portal once `volunteerPortal` is set)
+- `/blog`: posts from `src/content/blog`
 - `/calendar`: sessions, deadlines and conferences; `/calendar.ics` is a subscribable feed
 - `/credits`: image attribution

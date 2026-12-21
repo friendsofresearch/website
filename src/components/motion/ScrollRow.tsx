@@ -23,7 +23,7 @@ export function ScrollRow({ children, label }: { children: ReactNode; label: str
             type="button"
             onClick={() => step(d)}
             aria-label={d < 0 ? `Scroll ${label} left` : `Scroll ${label} right`}
-            className="grid size-11 place-items-center rounded-full border border-line bg-card text-fg transition hover:border-brand active:scale-95"
+            className="grid size-11 place-items-center rounded-full border border-ink/15 bg-card text-ink transition hover:border-ink active:scale-95"
           >
             {d < 0 ? <ArrowLeft className="size-4" /> : <ArrowRight className="size-4" />}
           </button>
